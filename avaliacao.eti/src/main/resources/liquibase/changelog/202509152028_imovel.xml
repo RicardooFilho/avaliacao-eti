@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="CREATE_TABLE_IMOVEL" author="ricardo.filho">
+
+        <preConditions onFail="MARK_RAN" onFailMessage="A tabela IMOVEL já existe">
+            <not>
+                <tableExists tableName="IMOVEL"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="IMOVEL">
+            <column name="ID" type="${id}" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="PK_IMOVEL"/>
+            </column>
+            <column name="DESCRICAO" type="${string255}"/>
+            <column name="DATA_COMPRA" type="${date}"/>
+            <column name="ENDERECO" type="${string255}"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

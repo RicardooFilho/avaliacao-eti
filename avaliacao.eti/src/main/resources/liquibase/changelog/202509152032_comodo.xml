@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="CREATE_TABLE_COMODO" author="ricardo.filho">
+
+        <preConditions onFail="MARK_RAN" onFailMessage="A tabela COMODO já existe">
+            <not>
+                <tableExists tableName="COMODO"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="COMODO">
+            <column name="ID" type="${id}" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="PK_COMODO"/>
+            </column>
+            <column name="NOME" type="${string255}"/>
+            <column name="IMOVEL_ID" type="${id}"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="ADD_CONSTRAINT_FK_COMODO_IMOVEL_ID" author="ricardo.filho">
+
+        <preConditions onFail="MARK_RAN" onFailMessage="A constraint FK_COMODO_IMOVEL_ID já existe">
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_COMODO_IMOVEL_ID" foreignKeyTableName="COMODO"/>
+            </not>
+        </preConditions>
+
+        <addForeignKeyConstraint baseTableName="COMODO"
+                                 baseColumnNames="IMOVEL_ID"
+                                 constraintName="FK_COMODO_IMOVEL_ID"
+                                 referencedTableName="IMOVEL"
+                                 referencedColumnNames="ID"/>
+    </changeSet>
+
+</databaseChangeLog>
