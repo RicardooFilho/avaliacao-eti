@@ -1,6 +1,5 @@
 package com.avaliacao.eti.domain;
 
-import com.avaliacao.eti.dto.ImovelDTO;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -31,18 +30,8 @@ public class Imovel {
     @Column
     private String endereco;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "imovel", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private List<Comodo> comodos = new ArrayList<>();
-
-    public static Imovel of(ImovelDTO dto) {
-
-        Imovel imovel = new Imovel();
-        imovel.setDescricao(dto.descricao());
-        imovel.setDataCompra(dto.dataCompra());
-        imovel.setEndereco(dto.endereco());
-
-        return imovel;
-    }
 
     public void addComodo(Comodo comodo) {
 

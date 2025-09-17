@@ -1,6 +1,6 @@
 package com.avaliacao.eti.domain;
 
-import com.avaliacao.eti.dto.ComodoDTO;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,12 +21,9 @@ public class Comodo {
     @Column
     private String nome;
 
-    public static Comodo of(ComodoDTO dto) {
-
-        Comodo comodo = new Comodo();
-        comodo.setNome(dto.nome());
-
-        return comodo;
-    }
+    @ManyToOne
+    @JoinColumn(name = "imovel_id")
+    @JsonIgnoreProperties(value = "comodos")
+    private Imovel imovel;
 
 }

@@ -1,45 +1,50 @@
 package com.avaliacao.eti.service;
 
-import com.avaliacao.eti.adapter.ImovelAdapter;
-import com.avaliacao.eti.dto.ImovelDTO;
+import com.avaliacao.eti.domain.Comodo;
+import com.avaliacao.eti.domain.Imovel;
 import com.avaliacao.eti.repository.ImovelRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
 public class ImovelService {
 
     private final ImovelRepository repository;
-    private final ImovelAdapter adapter;
+    private final ComodoService comodoService;
 
-    public List<ImovelDTO> findAll() {
+    public List<Imovel> findAll() {
 
-        return repository.findAll()
-                .stream()
-                .map(adapter::toDTO)
-                .toList();
+        return repository.findAll();
     }
 
-    public ImovelDTO findById(Long id) {
+    public Imovel findById(Long id) {
 
         return repository.findById(id)
-                .map(adapter::toDTO)
                 .orElseThrow(EntityNotFoundException::new);
     }
 
-    public Long save(ImovelDTO newImovel) {
+    public Long save(Imovel newImovel) {
 
-        return repository.save(adapter.toEntity(newImovel)).getId();
+        List<Comodo> comodos = newImovel.getComodos();
+
+        Imovel saved = repository.save(newImovel);
+
+        setComodosRelation(comodos, saved);
+
+        return saved.getId();
     }
 
-    public void update(Long id, ImovelDTO newImovel) {
+    public void update(Long id, Imovel newImovel) {
+
+        setComodosRelation(newImovel.getComodos(), newImovel);
 
         repository.findById(id)
-                .map(imovel -> repository.save(adapter.toEntity(newImovel)))
+                .map(imovel -> repository.save(newImovel))
                 .orElseThrow(EntityNotFoundException::new);
     }
 
@@ -50,5 +55,17 @@ public class ImovelService {
                         () -> {
                             throw new EntityNotFoundException();
                         });
+    }
+
+    private void setComodosRelation(List<Comodo> comodos, Imovel imovel) {
+
+        comodos
+                .stream()
+                .filter(comodo -> Objects.isNull(comodo.getImovel()))
+                .forEach(comodo -> {
+                    comodo.setImovel(imovel);
+
+                    comodoService.save(comodo);
+                });
     }
 }

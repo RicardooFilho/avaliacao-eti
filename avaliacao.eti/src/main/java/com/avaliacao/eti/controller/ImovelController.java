@@ -1,6 +1,6 @@
 package com.avaliacao.eti.controller;
 
-import com.avaliacao.eti.dto.ImovelDTO;
+import com.avaliacao.eti.domain.Imovel;
 import com.avaliacao.eti.service.ImovelService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,19 +19,19 @@ public class ImovelController {
     private final ImovelService service;
 
     @GetMapping
-    public ResponseEntity<List<ImovelDTO>> findAll() {
+    public ResponseEntity<List<Imovel>> findAll() {
 
         return ResponseEntity.ok(service.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ImovelDTO> findById(@PathVariable Long id) {
+    public ResponseEntity<Imovel> findById(@PathVariable Long id) {
 
         return ResponseEntity.ok(service.findById(id));
     }
 
     @PostMapping
-    public ResponseEntity<Void> save(@RequestBody ImovelDTO newImovel) {
+    public ResponseEntity<Void> save(@RequestBody Imovel newImovel) {
 
         Long idSaved = service.save(newImovel);
 
@@ -45,7 +45,7 @@ public class ImovelController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> update(@PathVariable Long id, @RequestBody ImovelDTO newImovel) {
+    public ResponseEntity<Void> update(@PathVariable Long id, @RequestBody Imovel newImovel) {
 
         service.update(id, newImovel);
 

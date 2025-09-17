@@ -1,8 +1,0 @@
-package com.avaliacao.eti.adapter;
-
-public interface Adapter<Entity, DTO> {
-
-    Entity toEntity(DTO dto);
-
-    DTO toDTO(Entity entity);
-}

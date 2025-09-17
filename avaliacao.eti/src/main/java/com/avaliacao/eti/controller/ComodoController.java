@@ -1,6 +1,6 @@
 package com.avaliacao.eti.controller;
 
-import com.avaliacao.eti.dto.ComodoDTO;
+import com.avaliacao.eti.domain.Comodo;
 import com.avaliacao.eti.service.ComodoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,19 +19,19 @@ public class ComodoController {
     private final ComodoService service;
 
     @GetMapping
-    public ResponseEntity<List<ComodoDTO>> findAll() {
+    public ResponseEntity<List<Comodo>> findAll() {
 
         return ResponseEntity.ok(service.findAll());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ComodoDTO> findById(@PathVariable Long id) {
+    @GetMapping("/unlinked")
+    public ResponseEntity<List<Comodo>> findAllUnlinked() {
 
-        return ResponseEntity.ok(service.findById(id));
+        return ResponseEntity.ok(service.findAllUnlinked());
     }
 
     @PostMapping
-    public ResponseEntity<Void> save(@RequestBody ComodoDTO newComodo) {
+    public ResponseEntity<Void> save(@RequestBody Comodo newComodo) {
 
         Long idSaved = service.save(newComodo);
 
@@ -45,7 +45,7 @@ public class ComodoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> update(@PathVariable Long id, @RequestBody ComodoDTO newComodo) {
+    public ResponseEntity<Void> update(@PathVariable Long id, @RequestBody Comodo newComodo) {
 
         service.update(id, newComodo);
 

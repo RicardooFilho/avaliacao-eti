@@ -1,0 +1,39 @@
+<section>
+    <h1>Meus Imóveis</h1>
+    <button type="button" (click)="onNew()">Novo Imóvel</button>
+
+  @if (showForm) {
+    <app-imovel-form [imovel]="editItem" (cancel)="onCancel()" (created)="onCreated()" (updated)="onUpdated()"></app-imovel-form>
+  } @else {
+    @if (imoveis.length) {
+      <ul>
+        @for (imovel of imoveis; track imovel.id) {
+          <li>
+            <div>Código: {{ imovel.id }}</div>
+            <div>Descrição: {{ imovel.descricao }}</div>
+            <div>Data de Compra: {{ imovel.dataCompra | date: 'dd/MM/yyyy' }}</div>
+            <div>Endereço: {{ imovel.endereco }}</div>
+            <div>
+              <strong>Cômodos:</strong>
+              @if (imovel.comodos?.length) {
+                <ul>
+                  @for (comodo of imovel.comodos; track comodo.id) {
+                    <li>{{ comodo.nome }}</li>
+                  }
+                </ul>
+              } @else {
+                <span>—</span>
+              }
+            </div>
+            <div>
+              <button type="button" (click)="onEdit(imovel)">Editar</button>
+              <button type="button" (click)="onDelete(imovel.id!)">Excluir</button>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>Nenhum imóvel encontrado.</p>
+    }
+  }
+</section>

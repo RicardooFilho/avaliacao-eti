@@ -1,0 +1,56 @@
+<section>
+  <h1>Imóvel</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label for="descricao">Descrição</label>
+      <input id="descricao" type="text" formControlName="descricao" placeholder="Descrição"/>
+    </div>
+
+    <div>
+      <label for="dataCompra">Data de Compra</label>
+      <input id="dataCompra" type="date" formControlName="dataCompra" placeholder="Data de Compra"/>
+    </div>
+
+    <div>
+      <label for="endereco">Endereço</label>
+      <input id="endereco" type="text" formControlName="endereco" placeholder="Endereço"/>
+    </div>
+
+    <div>
+      <label for="comodoSelect">Adicionar cômodo</label>
+      <div>
+        <select id="comodoSelect" formControlName="selectedComodoId">
+          <option [ngValue]="null">Selecione um cômodo</option>
+          @for (comodo of avaiableComodos; track comodo.id) {
+            <option [ngValue]="comodo.id">{{ comodo.nome }}</option>
+          }
+        </select>
+        <button type="button" (click)="adicionarComodo()">Adicionar</button>
+      </div>
+    </div>
+
+    <div>
+      <label>Cômodos do imóvel</label>
+      @if (form.value.comodos?.length > 0) {
+        <ul>
+          @for (comodo of form.value.comodos; track comodo.id) {
+            <li>
+              <span>{{ comodo.nome }}</span>
+              <button type="button" (click)="removerComodo(comodo.id)" aria-label="Remover cômodo">Remover</button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div>Nenhum cômodo adicionado.</div>
+      }
+    </div>
+
+    <div>
+      <button type="button" (click)="cancel.emit()">Cancelar</button>
+      <button type="submit">
+        {{ isEdit() ? 'Atualizar' : 'Salvar' }}
+      </button>
+    </div>
+  </form>
+</section>

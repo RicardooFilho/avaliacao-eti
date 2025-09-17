@@ -1,7 +1,6 @@
 package com.avaliacao.eti.service;
 
-import com.avaliacao.eti.adapter.ComodoAdapter;
-import com.avaliacao.eti.dto.ComodoDTO;
+import com.avaliacao.eti.domain.Comodo;
 import com.avaliacao.eti.repository.ComodoRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -14,37 +13,41 @@ import java.util.List;
 public class ComodoService {
 
     private final ComodoRepository repository;
-    private final ComodoAdapter adapter;
 
-    public List<ComodoDTO> findAll() {
+    public List<Comodo> findAll() {
 
-        return repository.findAll()
-                .stream()
-                .map(adapter::toDTO)
-                .toList();
+        return repository.findAll();
     }
 
-    public ComodoDTO findById(Long id) {
+    public Comodo findById(Long id) {
 
         return repository.findById(id)
-                .map(adapter::toDTO)
                 .orElseThrow(EntityNotFoundException::new);
     }
 
-    public Long save(ComodoDTO newComodo) {
+    public List<Comodo> findAllUnlinked() {
 
-        return repository.save(adapter.toEntity(newComodo)).getId();
+        return repository.findAllUnlinked();
     }
 
-    public void update(Long id, ComodoDTO newComodo) {
+    public Long save(Comodo newComodo) {
+
+        return repository.save(newComodo).getId();
+    }
+
+    public void update(Long id, Comodo newComodo) {
 
         repository.findById(id)
-                .map(imovel -> repository.save(adapter.toEntity(newComodo)))
+                .map(imovel -> repository.save(newComodo))
                 .orElseThrow(EntityNotFoundException::new);
     }
 
     public void delete(Long id) {
 
-        repository.deleteById(id);
+        repository.findById(id)
+                .ifPresentOrElse(repository::delete,
+                        () -> {
+                            throw new EntityNotFoundException();
+                        });
     }
 }

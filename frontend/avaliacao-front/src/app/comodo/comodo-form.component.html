@@ -1,0 +1,15 @@
+<section>
+  <h1>Cômodo</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" formControlName="nome" placeholder="Nome"/>
+    </div>
+
+    <div>
+      <button type="button" (click)="cancel.emit()">Cancelar</button>
+      <button type="submit">{{ isEdit() ? 'Atualizar' : 'Salvar' }}</button>
+    </div>
+  </form>
+</section>

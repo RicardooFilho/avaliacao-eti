@@ -1,0 +1,26 @@
+<section>
+  <h1>Meus Cômodos</h1>
+  <button type="button" (click)="onNew()">Novo Cômodo</button>
+
+  @if (showForm) {
+    <app-comodo-form [comodo]="editItem" (cancel)="onCancel()" (created)="onCreated()" (updated)="onUpdated()"></app-comodo-form>
+  } @else {
+    @if (comodos.length) {
+      <ul>
+        @for (comodo of comodos; track comodo.id) {
+          <li>
+            <div>Código: {{ comodo.id }}</div>
+            <div>Nome: {{ comodo.nome }}</div>
+            <div>Imovel: {{ getImovelDescription(comodo) }}</div>
+            <div>
+              <button type="button" (click)="onEdit(comodo)">Editar</button>
+              <button type="button" (click)="onDelete(comodo.id!)">Excluir</button>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>Nenhum cômodo encontrado.</p>
+    }
+  }
+</section>

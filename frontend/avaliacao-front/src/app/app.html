@@ -1,0 +1,6 @@
+<div class="switch">
+  <button (click)="redirect('imovel')" [class.active]="isActive('/imovel')">Imóveis</button>
+  <button (click)="redirect('comodo')" [class.active]="isActive('/comodo')">Cômodos</button>
+</div>
+
+<router-outlet></router-outlet>
